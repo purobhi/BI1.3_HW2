@@ -1,18 +1,21 @@
-import "./App.css"
-import Hotels from "./components/Hotels";
-import HotelByName from "./components/HotelByName";
-import AddHotelForm from "./components/AddHotelForm";
+import { useState } from "react";
+import EventList from "./components/EventList";
+import EventDetails from "./components/EventDetails";
 
-export default function App(){
-  return <main>
+const App = () => {
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
-    <AddHotelForm/>
+  return (
+    <div className="container">
+      <h1>Meetup Events</h1>
 
-    <Hotels />
+      {selectedEvent ? (
+        <EventDetails event={selectedEvent} close={() => setSelectedEvent(null)} />
+      ) : (
+        <EventList setSelectedEvent={setSelectedEvent} />
+      )}
+    </div>
+  );
+};
 
-    <HotelByName name="New Hotel 1"/>
-
-    
-
-  </main>;
-}
+export default App;

@@ -66,3 +66,70 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px; /* adds vertical space */
+}
+
+.event-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.event-card:hover {
+  transform: scale(1.02);
+}
+
+.event-thumbnail {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.event-details {
+  padding: 12px;
+}
+
+.details-container img {
+  width: 100%;
+  max-width: 600px;   /* optional max width */
+  height: 300px;      /* fixed height */
+  object-fit: cover;  /* crops while keeping proportions */
+  display: block;
+  margin: 0 auto;     /* centers the image */
+}
+
+/* Shared container for both pages */
+.container {
+  max-width: 1200px;   /* keeps content centered */
+  margin: 0 auto;      /* equal left/right margins */
+  padding: 0 20px;     /* inner spacing */
+}
+
+/* Event image scaling */
+.event-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 12px;   /* smaller margins on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 8px;    /* even tighter margins on mobile */
+  }
+}
